@@ -758,6 +758,18 @@
 							element.style.display = 'none';
 						});
 
+					const sendButton = imported.querySelector('.btn-post-shout');
+					if (sendButton) sendButton.removeAttribute('disabled');
+					const textarea = imported.querySelector('textarea');
+					if (textarea && sendButton) {
+						textarea.addEventListener('keydown', event => {
+							if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+								event.preventDefault();
+								sendButton.click();
+							}
+						});
+					}
+
 					box.replaceChildren(headerRow, imported);
 					scan();
 				})
